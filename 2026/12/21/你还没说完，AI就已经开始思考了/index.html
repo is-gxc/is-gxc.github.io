@@ -1,0 +1,1092 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
+  <link rel="icon" href="https://gxc-hexo-blog.oss-cn-beijing.aliyuncs.com/blog/headPhoto.jpg">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="gxc">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="想象一下，你和朋友坐在电脑前挑旅行照片。你指着屏幕，边看边说。 “打开昨天在海边拍的那几张……嗯，右边那张，有灯塔的。调亮一点，发给小林——等等，先给我看看。” 朋友听到“昨天在海边”就会开始翻相册。你说“右边那张”时，他会记住你指的照片，哪怕下一秒缩略图已经重新排列。听到“等等”，他会把手从发送键上挪开，留着刚调好的预览。 换成 AI，哪一步最难？ 调照片听起来最费工夫。可光是决定什么时候动手、">
+<meta property="og:type" content="article">
+<meta property="og:title" content="你还没说完，AI 就已经开始思考了——实时多模态交互的架构演进">
+<meta property="og:url" content="http://example.com/2026/12/21/%E4%BD%A0%E8%BF%98%E6%B2%A1%E8%AF%B4%E5%AE%8C%EF%BC%8CAI%E5%B0%B1%E5%B7%B2%E7%BB%8F%E5%BC%80%E5%A7%8B%E6%80%9D%E8%80%83%E4%BA%86/index.html">
+<meta property="og:site_name" content="楚渐灵的博客">
+<meta property="og:description" content="想象一下，你和朋友坐在电脑前挑旅行照片。你指着屏幕，边看边说。 “打开昨天在海边拍的那几张……嗯，右边那张，有灯塔的。调亮一点，发给小林——等等，先给我看看。” 朋友听到“昨天在海边”就会开始翻相册。你说“右边那张”时，他会记住你指的照片，哪怕下一秒缩略图已经重新排列。听到“等等”，他会把手从发送键上挪开，留着刚调好的预览。 换成 AI，哪一步最难？ 调照片听起来最费工夫。可光是决定什么时候动手、">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-21T15:28:42.000Z">
+<meta property="article:modified_time" content="2026-12-21T15:28:42.761Z">
+<meta property="article:author" content="gxc">
+<meta property="article:tag" content="AI">
+<meta property="article:tag" content="多模态">
+<meta property="article:tag" content="实时交互">
+<meta property="article:tag" content="架构">
+<meta name="twitter:card" content="summary_large_image">
+  
+  
+  
+  <title>你还没说完，AI 就已经开始思考了——实时多模态交互的架构演进 - 楚渐灵的博客</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1736178_lbnruvf0jn.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"example.com","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null},"woyaola":null,"cnzz":null},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 6.3.0"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>Hello World</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/banner_img.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="你还没说完，AI 就已经开始思考了——实时多模态交互的架构演进"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-12-21 23:28" pubdate>
+          2026年12月21日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          9.1k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          76 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">你还没说完，AI 就已经开始思考了——实时多模态交互的架构演进</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p>想象一下，你和朋友坐在电脑前挑旅行照片。你指着屏幕，边看边说。</p>
+<p>“打开昨天在海边拍的那几张……嗯，右边那张，有灯塔的。调亮一点，发给小林——等等，先给我看看。”</p>
+<p>朋友听到“昨天在海边”就会开始翻相册。你说“右边那张”时，他会记住你指的照片，哪怕下一秒缩略图已经重新排列。听到“等等”，他会把手从发送键上挪开，留着刚调好的预览。</p>
+<p>换成 AI，哪一步最难？</p>
+<p>调照片听起来最费工夫。可光是决定<strong>什么时候动手、什么时候开口、什么时候停下</strong>，就足以改变整套系统的架构。</p>
+<p>我想借这张灯塔照片，看看字节的 SeedRealtime 怎样理解“右边”，OpenAI 的 Skydive 怎么一边看屏幕一边操作，以及 GPT-Live 为什么可以一边等后台查询、一边跟你说话。三种体验背后，有一个共同的工程问题。</p>
+<p><strong>如果 AI 不必等我说完才能开始计算，它应该先做什么，又该把哪些决定留到最后？</strong></p>
+<blockquote>
+<p>文中的“思考”指模型已经在处理输入、更新上下文或准备候选结果。修图场景和时延算例均为教学示例。涉及产品的事实以公开资料为准，架构图用于解释机制，未公开的内部实现不作推断。</p>
+</blockquote>
+<h2 id="一、先听一听，停顿里藏着什么"><a href="#一、先听一听，停顿里藏着什么" class="headerlink" title="一、先听一听，停顿里藏着什么"></a>一、先听一听，停顿里藏着什么</h2><p>把开头那句话读出声，试着在“那几张”后面停半秒，再在“先给我看看”后面也停半秒。</p>
+<p>两段静音一样长。第一次，你可能正在屏幕上找照片。第二次，你已经把话说完，等对方给你看结果。</p>
+<p>传统语音系统通常由三个模块串联起来。自动语音识别（ASR）把声音转成文字，大语言模型（LLM）理解问题并生成回答，语音合成（TTS）把回答念出来。还需要一个决定何时提交输入的环节，许多系统会参考语音活动检测（VAD）的结果。</p>
+<p>VAD 能告诉系统哪里有人声。至于对方有没有说完、愿不愿意把话头交出来，还需要其他证据。<a target="_blank" rel="noopener" href="https://developers.openai.com/api/docs/guides/realtime-vad">语义判停</a>会参考已经听到的内容，给“我想把那个……呃……”这样的犹豫多留一点时间。</p>
+<h3 id="流式处理已经很快了，为什么还要等？"><a href="#流式处理已经很快了，为什么还要等？" class="headerlink" title="流式处理已经很快了，为什么还要等？"></a>流式处理已经很快了，为什么还要等？</h3><p>下面是一条常见的流式级联路径。识别在用户说话时就开始，合成也能在整篇回复写完前启动。图中值得留意的是主模型收到请求的时刻。</p>
+<pre><code class=" mermaid">sequenceDiagram
+  participant U as 用户
+  participant R as 语音识别与判停
+  participant M as 语言模型
+  participant S as 合成与播放
+  U-&gt;&gt;R: 打开昨天在海边拍的那几张
+  Note over R: 已识别出日期和场景
+  U-&gt;&gt;R: 右边那张，有灯塔的
+  Note over R: 确认本次发言结束
+  R-&gt;&gt;M: 提交文本和相关画面
+  M--&gt;&gt;S: 第一段可朗读的文字
+  S--&gt;&gt;U: 开始播放
+  M--&gt;&gt;S: 后续文字继续到达
+</code></pre>
+
+<p><em>图 1　采用整轮提交策略的流式级联。首段文字可以提前播放，主模型仍在判停后才开始工作。</em></p>
+<p>如果“昨天、海边”已经足够用来搜索相册，那么用户接下来找灯塔的那段时间，原本可以用来准备候选照片。这段机会来自两个任务可以重叠，哪怕搜索引擎本身一点都没变快。</p>
+<p>还有一段等待常常被忽略。模型每次生成的文字单元叫 token，有时短到只有一个字，比如“我”。合成器如果立刻把这个字念出来，就很难预先判断接下来的语调。稍等几个字，读到“我找到了”，合成就更容易连贯。等得越久，韵律可能越好，用户听到声音也越晚。</p>
+<p>为了知道用户究竟在等什么，我会把下面三个时间分开测。</p>
+<ul>
+<li><strong>首 token 延迟（TTFT）</strong> 从发出模型请求算起，到收到第一个有效文本单元。</li>
+<li><strong>接话间隔</strong> 从用户最后一个音节结束算起，到扬声器真正发出回应。</li>
+<li><strong>有效反馈延迟</strong> 从用户表达完需求算起，到系统说出有用信息，或在屏幕上呈现有用结果。</li>
+</ul>
+<p>“我来看看”能缩短接话间隔。把正确的灯塔照片放到眼前，才算缩短了这次任务的有效反馈延迟。</p>
+<h2 id="二、从听懂一句话，到听懂两个人同时说话"><a href="#二、从听懂一句话，到听懂两个人同时说话" class="headerlink" title="二、从听懂一句话，到听懂两个人同时说话"></a>二、从听懂一句话，到听懂两个人同时说话</h2><p>假设助手正在说“我找到了两张”，用户在中间轻轻应了一声“嗯”。如果它一检测到人声就停播，双方可能同时陷入沉默。换成一句短促的“等一下”，继续说完又显得迟钝。</p>
+<p>文字能保留“嗯”这个字。它出现在对方说话的哪个位置、持续多久、音调是上扬还是下落，普通转写文本往往不会完整保留。级联系统可以额外传递时间戳、说话人、语调等特征。原生语音模型则让这些线索更直接地参与推理。</p>
+<p>这里有三个经常被混用的概念。</p>
+<table>
+<thead>
+<tr>
+<th>能力</th>
+<th>解决的问题</th>
+<th>仍然可能存在的等待</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>流式处理</td>
+<td>能否收到一部分就处理一部分</td>
+<td>下游仍可能要求完整输入</td>
+</tr>
+<tr>
+<td>端到端语音模型</td>
+<td>能否直接理解语音并生成语音</td>
+<td>可能仍按轮次启动推理</td>
+</tr>
+<tr>
+<td>模型级全双工</td>
+<td>说话时能否继续听，并根据新输入调整输出</td>
+<td>复杂查询、外部操作仍要花时间</td>
+</tr>
+</tbody></table>
+<p><a target="_blank" rel="noopener" href="https://openai.com/index/introducing-gpt-live/">OpenAI 对语音模型演进的回顾</a>给出了一个很有说服力的例子。早期的语音到语音模型已经能直接处理音频，却依然需要等用户这一轮结束。端到端和全双工是两个可以分别改进的维度。</p>
+<h3 id="一个能看清内部结构的公开例子"><a href="#一个能看清内部结构的公开例子" class="headerlink" title="一个能看清内部结构的公开例子"></a>一个能看清内部结构的公开例子</h3><p>要理解模型怎么同时听和说，可以先看 Kyutai 公开的 <a target="_blank" rel="noopener" href="https://arxiv.org/html/2410.00037v2">Moshi 论文</a>。这项研究提供了一种具体实现，便于理解后面几个产品所面对的难题。</p>
+<p>声音是一段密集的波形。Moshi 使用名为 Mimi 的神经音频编解码器，把连续波形压成按时间排列的音频 token。它把用户的声音和自己的声音表示成两条独立的流，联合建模，还会预测与自身语音在时间上对齐的文本 token，帮助组织接下来要说的内容。</p>
+<pre><code class=" mermaid">flowchart TB
+  In[&quot;用户的声音&quot;] --&gt; Enc[&quot;流式音频编码&quot;]
+  Enc --&gt; U[&quot;用户音频 token&quot;]
+  U --&gt; M[&quot;多流模型 · 按时间推进&quot;]
+  M --&gt; T[&quot;预测与语音对齐的文字&quot;]
+  T --&gt; A[&quot;生成助手音频 token&quot;]
+  M --&gt; A
+  A --&gt; D[&quot;音频解码与播放&quot;]
+  A --&gt;|&quot;上一时刻的输出&quot;| M
+</code></pre>
+
+<p><em>图 2　Moshi 多流建模的简化示意。文字参与语音生成，无需先写完整段回复。</em></p>
+<p>如果用户和助手在同一时刻都在说话，两条流都可以有声音。模型不必先强迫这段录音变成一条“用户说完、助手再说”的聊天记录。训练样本里的重叠、附和、沉默也因此有了可以学习的表示。</p>
+<p>这解释了一个反直觉的现象。<strong>端到端语音模型内部仍然可以有文字。</strong> 影响节奏的是，系统是否要求某个模块先交出完整句子，后面的模块才获准动工。</p>
+<h2 id="三、SeedRealtime-让“右边那张”有了时间坐标"><a href="#三、SeedRealtime-让“右边那张”有了时间坐标" class="headerlink" title="三、SeedRealtime 让“右边那张”有了时间坐标"></a>三、SeedRealtime 让“右边那张”有了时间坐标</h2><p>想象相册刚好在重新排序。</p>
+<table>
+<thead>
+<tr>
+<th>时刻</th>
+<th>屏幕上的右侧照片</th>
+<th>用户在说什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1.0 秒</td>
+<td>灯塔</td>
+<td>“右边……”</td>
+</tr>
+<tr>
+<td>1.5 秒</td>
+<td>灯塔</td>
+<td>“……那张”</td>
+</tr>
+<tr>
+<td>2.0 秒</td>
+<td>帆船</td>
+<td>相册按拍摄时间重新排序</td>
+</tr>
+<tr>
+<td>2.5 秒</td>
+<td>帆船</td>
+<td>“调亮一点”</td>
+</tr>
+</tbody></table>
+<p>如果应用等到判停才截图，模型拿到的可能是一条完全正确的转写和一张完全清晰的截图，最后却调亮了帆船。错误发生在两个正确输入的配对上。</p>
+<p><a target="_blank" rel="noopener" href="https://seed.bytedance.com/zh/SeedRealtime">SeedRealtime 的公开介绍</a>把音频、视频和文本放到统一的实时建模框架中。连续输入按块处理，模型同时跟踪场景变化、说话对象和对话节奏，流式生成回应。对“右边那张”这样的指代，相关证据分布在一小段时间里。</p>
+<p>对话时机也是这样。用户盯着相册说“这个……”，又转头对身旁的人说“你觉得呢？”，麦克风收到了一个语法完整的问题，助手却未必应该接话。结合说话的方向、视线、前后的声音和画面，模型才有更多依据判断对方在问谁。全双工能力有时最好的表现，就是在这里保持安静。</p>
+<p>站在应用开发者的角度，最直接的启发是给输入保留<strong>采集时间</strong>。如果画面比音频晚到两百毫秒，按服务器收到数据的顺序拼接两者，就可能把一句话配到另一张照片上。可以让音频片段和画面共享一条采集时间轴，保留短暂的画面历史，在指代出现时查找附近的帧。若能读到相册中稳定的照片标识，还可以把“右边”绑定到具体照片上。</p>
+<h3 id="两帧画面之间，能送进多少声音？"><a href="#两帧画面之间，能送进多少声音？" class="headerlink" title="两帧画面之间，能送进多少声音？"></a>两帧画面之间，能送进多少声音？</h3><p>火山引擎公开的 <a target="_blank" rel="noopener" href="https://docs.volcengine.com/docs/doubao-voice/seedrealtime?lang=zh">Doubao-Seed-Realtime-1.0 接入说明</a>中，音频按 20 毫秒一包上行，图片每个会话最多每秒两帧，两者可以走同一条 WebSocket 连接。按每秒两帧匀速发送，相邻两帧之间相隔半秒，能送进约 25 包音频。</p>
+<p>这个数字描述的是该版公开接口。它没有告诉我们内部模型每隔多久推理一次，也不能用来推断消费端应用的实际帧率。</p>
+<p>照片里的灯塔不会跑。鼠标指针却可能在半秒内划过好几张图。开发者可以单独记录点击、选中对象和界面变化事件。只要相册能告诉你“用户刚选中了照片 A”，这条事件有时比再多一张截图更有用。</p>
+<h3 id="云端已经停了，为什么耳机里还在说话？"><a href="#云端已经停了，为什么耳机里还在说话？" class="headerlink" title="云端已经停了，为什么耳机里还在说话？"></a>云端已经停了，为什么耳机里还在说话？</h3><p>同一份接口文档还有一个容易被忽略的要求。转写完成事件主要用于展示文本，播放控制跟随回复事件。收到 <code>response.canceled</code> 时，客户端要同步清空相应的播放缓冲。</p>
+<p>假设耳机里还有 400 毫秒旧音频排着队，即使云端瞬间停止生成，用户仍会听见助手多说近半秒。实现时可以给每次回复分配一个编号，取消时让旧编号失效，清掉尚未播放的片段，并丢弃随后迟到的旧音频包。</p>
+<p><a target="_blank" rel="noopener" href="https://seed.bytedance.com/zh/blog/introducing-seed-full-duplex-speech-llm-attentive-listening-robust-interference-suppression-enabling-more-natural-interaction">字节对前一代 Seeduplex 的评测</a>也分别报告了判停和打断。与此前的半双工方案相比，判停延迟约减少 250 毫秒，打断响应延迟约缩短 300 毫秒。这两个值都是各自指标的改善量，不能相加，也不能当作 SeedRealtime 的绝对响应时间。</p>
+<h2 id="四、Skydive-在移动鼠标时也在看屏幕"><a href="#四、Skydive-在移动鼠标时也在看屏幕" class="headerlink" title="四、Skydive 在移动鼠标时也在看屏幕"></a>四、Skydive 在移动鼠标时也在看屏幕</h2><p>现在，照片找到了。你说“把它调亮一点”。助手打开编辑面板，光标滑向亮度控制条。</p>
+<p>如果中途弹出一个提示框，挡住了原来的按钮，助手何时能发现？</p>
+<p>在一种常见的桌面智能体设计里，模型先请求截图，依据截图决定动作，等动作返回后再要下一张截图。于是，上一张截图到下一张截图之间，桌面上发生的事情要等下一轮才能进入模型。</p>
+<p><a target="_blank" rel="noopener" href="https://openai.com/index/meet-skydive/">OpenAI 对 Skydive 的技术介绍</a>披露了另一种组织方式。桌面视频持续送入模型，动作执行期间仍然在传。用户说话时，音频 token 也直接进入模型。推理系统和连接桌面的软件一起为实时操作做了优化。</p>
+<pre><code class=" mermaid">sequenceDiagram
+  participant U as 用户
+  participant V as 桌面画面
+  participant M as 模型
+  participant A as 执行器
+  U-&gt;&gt;M: 把这张调亮一点
+  V--&gt;&gt;M: 编辑界面
+  M-&gt;&gt;A: 打开调整面板
+  par 持续观察
+    V--&gt;&gt;M: 面板展开中
+    V--&gt;&gt;M: 提示框遮住按钮
+  and 执行动作
+    A--&gt;&gt;M: 打开面板的操作已返回
+  and 接收用户补充
+    U-&gt;&gt;M: 只要预览
+  end
+  M-&gt;&gt;A: 根据新画面重新定位，保留预览
+</code></pre>
+
+<p><em>图 3　连续感知的桌面操作示例。具体事件和动作均为假设，用来说明观察、执行和用户反馈可以重叠。</em></p>
+<p>这里的关键差异是<strong>下一次观察由谁发起</strong>。按步截图时，模型得先决定“我要再看一眼”。画面持续到达时，新的观察可以在上一个动作尚未完成时进入推理过程。用户也可以在任务展开的过程中修正方向。</p>
+<p>连续观察还带来一个新问题。假设模型根据第 42 帧生成了点击坐标，真正执行时画面已经来到第 47 帧。对一个自己实现的桌面助手，我会让执行器在点击前检查目标窗口和控件是否仍然有效。目标消失就重新定位。对于“发送”这种难以撤回的动作，还要检查接收人、文件版本和最新授权。</p>
+<h3 id="该怎样读“快了-17-倍”？"><a href="#该怎样读“快了-17-倍”？" class="headerlink" title="该怎样读“快了 17 倍”？"></a>该怎样读“快了 17 倍”？</h3><p>OpenAI 在同一个 GPT-6.1 Terra 模型上，对比了 Skydive 和此前的 ChatGPT 计算机操作方式。测量从屏幕出现新信息到模型据此点击的响应速度，默认档和最快档分别报告了 17 倍和 26 倍的提升。在 OSWorld 2.1 的整项任务评测中，平均用时则从约 11 分钟降到约 2 分钟。<a target="_blank" rel="noopener" href="https://openai.com/index/meet-skydive/">测试口径见官方发布文章</a>。</p>
+<p>这两组数的差异很有意思。一次点击可以快很多，整项任务仍然要等应用加载、页面渲染、文件保存。语音系统也一样，模型的首 token 快了一倍，用户等照片出现的时间未必缩短一半。</p>
+<h2 id="五、GPT-Live-的双模型架构怎样让对话继续？"><a href="#五、GPT-Live-的双模型架构怎样让对话继续？" class="headerlink" title="五、GPT-Live 的双模型架构怎样让对话继续？"></a>五、GPT-Live 的双模型架构怎样让对话继续？</h2><p>回到相册。助手还在搜索海边的照片，你补了一句“有灯塔的”。</p>
+<p>如果整个应用只有一个顺序执行的任务循环，此刻它可能卡在等待搜索结果的那一行。麦克风依然在录音，最新信息却要排到旧查询后面，才能改变任务。</p>
+<p><a target="_blank" rel="noopener" href="https://openai.com/index/continuous-voice-interaction-with-gpt-live/">GPT-Live 的工程文章</a>把系统拆成两条并行工作的路径。全双工语音模型持续处理来回的音频，负责对话节奏。需要深入推理或调用工具时，它通过异步调用把工作交给后台。后台把有用结果送回进行中的对话。</p>
+<pre><code class=" mermaid">flowchart TB
+  U[&quot;麦克风与扬声器&quot;]
+  F[&quot;实时媒体服务&quot;]
+  L[&quot;全双工语音模型&quot;]
+  B[&quot;后台推理模型或应用工作流&quot;]
+  K[&quot;搜索、工具与任务状态&quot;]
+  H[&quot;字幕与正式会话记录&quot;]
+  U --&gt;|&quot;持续输入&quot;| F
+  F --&gt;|&quot;语音播放&quot;| U
+  F --&gt;|&quot;音频帧&quot;| L
+  L --&gt;|&quot;语音输出&quot;| F
+  L --&gt;|&quot;异步委托&quot;| B
+  B --&gt;|&quot;经过核实的结果&quot;| L
+  B &lt;--&gt;|&quot;查询与执行&quot;| K
+  F -.-&gt;|&quot;转写片段与时间信息&quot;| H
+</code></pre>
+
+<p><em>图 4　GPT-Live 公开架构的功能示意。即使后台查询尚未返回，用户和语音模型之间的音频也能继续流动。</em></p>
+<p>工程文章以 GPT-Live 配合 GPT-5.5 为例。<a target="_blank" rel="noopener" href="https://developers.openai.com/api/docs/guides/live-delegation">开发者文档</a>还提供了由应用自行接管委托的方式。后台可以是另一个模型，也可以是已有的搜索服务或工作流。这套双模型架构把<strong>维持对话</strong>和<strong>完成任务</strong>分开调度。</p>
+<p>不妨设想一次相册查询需要三秒。你在第一秒补充“有灯塔的”，第二秒又说“最好是竖版”。语音模型可以继续接收这两个条件，让后台缩小候选范围。它也可以简短地确认“好，找竖版的”。但在检索结果返回之前，它还没有依据声称“找到了”。双模型把这三秒变成了可以继续交流的时间，查询本身仍然要付出代价。</p>
+<h3 id="5-1-有状态推理究竟保留了什么？"><a href="#5-1-有状态推理究竟保留了什么？" class="headerlink" title="5.1 有状态推理究竟保留了什么？"></a>5.1 有状态推理究竟保留了什么？</h3><p>“我记得上一句话”有几种不同的实现。为了分清它们，先看语言模型做一次推理时的两类工作。</p>
+<p><strong>Prefill（预填充）</strong> 负责读入已有上下文。对于常见的 Transformer，模型在这个阶段计算历史 token 的注意力键和值，保存在 KV Cache 中。<strong>Decode（解码）</strong> 逐步产生新 token，每一步都可以利用此前保存的状态。音频和视频模型可能还要维护各自的编码状态和时间位置。</p>
+<table>
+<thead>
+<tr>
+<th>机制</th>
+<th>保留了什么</th>
+<th>新输入到来时能做什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>应用会话历史</td>
+<td>文字、图片引用、已确认的工具结果</td>
+<td>重建模型要读的输入</td>
+</tr>
+<tr>
+<td>自动前缀缓存</td>
+<td>先前请求中仍可复用的公共前缀计算</td>
+<td>新请求命中时跳过一部分预填充</td>
+</tr>
+<tr>
+<td>有状态推理会话</td>
+<td>推理服务为当前会话持续维护的计算状态</td>
+<td>在已有状态上接收增量，并管理状态的更新和迁移</td>
+</tr>
+</tbody></table>
+<p>可以用一个小实验区分前两项。连续提交两次很长、开头完全一样的对话。第二次即使把相同文字又传了一遍，推理服务也可能直接复用大部分计算。反过来，即使客户端只发送一个会话编号，服务端也可能要从存储取回所有历史，再重新计算。</p>
+<p><strong>发了多少数据和重算了多少内容，是两个独立的问题。</strong></p>
+<p>GPT-Live 的语音路径继续往前走了一步。服务让输入音频一直流到有状态的语音模型，模型说话时也能继续接收输入。另一个容易漏掉的细节是，后台推理会话也可以提前准备。OpenAI 在会话建立阶段为后台模型预填充初始上下文，随后通过稳定的会话路由和提示词缓存提高复用机会。<a target="_blank" rel="noopener" href="https://openai.com/index/continuous-voice-interaction-with-gpt-live/">工程细节</a></p>
+<h3 id="5-2-一次聊得太久，怎么办？"><a href="#5-2-一次聊得太久，怎么办？" class="headerlink" title="5.2 一次聊得太久，怎么办？"></a>5.2 一次聊得太久，怎么办？</h3><p>假设前面聊了半小时旅行，现在只需要保留三件事。压缩旧对话可以节省空间，但摘要一旦改写了输入开头，原来依赖那段前缀的 KV Cache 也可能大面积失效。如果正在说话的模型停下来重建状态，用户就会听到一段很长的空白。</p>
+<p>GPT-Live 公开了一种很直观的做法。让旧实例继续服务，同时在后台准备替代实例。新实例加载压缩后的上下文，完成预填充，在切换期间两边并行运行，准备好再交接。</p>
+<pre><code class=" mermaid">sequenceDiagram
+  participant U as 实时音频
+  participant A as 实例 A
+  participant C as 会话管理
+  participant B as 实例 B
+  U-&gt;&gt;A: 持续输入
+  A--&gt;&gt;U: 持续回应
+  C-&gt;&gt;B: 装入压缩后的历史
+  par 旧实例继续服务
+    U-&gt;&gt;A: 新的语音片段
+    A--&gt;&gt;U: 当前回复
+  and 新实例准备
+    B-&gt;&gt;B: 预填充并准备状态
+  end
+  C-&gt;&gt;B: 对齐切换期间的新增输入
+  B--&gt;&gt;C: 准备就绪
+  C--&gt;&gt;U: 切换输出来源
+  U-&gt;&gt;B: 后续输入
+  B--&gt;&gt;U: 继续回应
+</code></pre>
+
+<p><em>图 5　后台准备与平滑交接。图中的输入对齐和输出切换是实现时需要满足的条件，具体同步协议并未公开。</em></p>
+<p>如果自己实现这个交接，最容易漏掉的是压缩期间刚发生的对话。给媒体片段和会话事件编上序号，就可以记录“摘要覆盖到哪一条”“新实例追到了哪一条”。切换时只允许一个实例把声音送到扬声器，避免两边各说一遍。</p>
+<p>这项优化也有代价。交接时短暂需要两份推理资源。如果整个集群已经满载，后台预填充反而可能抢走正在说话的实例所需的算力。</p>
+<h3 id="5-3-旧任务比新任务晚返回，听谁的？"><a href="#5-3-旧任务比新任务晚返回，听谁的？" class="headerlink" title="5.3 旧任务比新任务晚返回，听谁的？"></a>5.3 旧任务比新任务晚返回，听谁的？</h3><p>打开相册之后，后台先开始查海边照片。随后你说“就要有灯塔的”。第二次查询条件更具体，反而先返回。这在异步系统里完全可能发生。</p>
+<pre><code class=" mermaid">sequenceDiagram
+  participant U as 用户
+  participant L as 实时对话
+  participant C as 任务协调器
+  participant B as 后台检索
+  U-&gt;&gt;L: 找昨天的海边照片
+  L-&gt;&gt;C: 建立搜索任务
+  C-&gt;&gt;B: 版本 1 · 昨天、海边
+  U-&gt;&gt;L: 要有灯塔的
+  L-&gt;&gt;C: 补充搜索条件
+  C-&gt;&gt;B: 版本 2 · 昨天、海边、灯塔
+  B--&gt;&gt;C: 版本 2 返回两张
+  C--&gt;&gt;L: 当前版本有效
+  L--&gt;&gt;U: 找到两张有灯塔的
+  B--&gt;&gt;C: 版本 1 迟到
+  Note over C: 旧结果不再改写当前回答
+</code></pre>
+
+<p><em>图 6　一种应用侧的任务版本管理方案。图中版本号由应用维护。</em></p>
+<p>实现时可以给每个任务分配稳定的任务标识，需求改变就递增版本号。后台结果返回后，先核对任务是否还有效、版本是否匹配。条件较宽的旧查询也许可以给新查询提供候选集，但它没有资格直接替换新答案。</p>
+<p>对一句“等等”，应用还要分清三件事。</p>
+<ul>
+<li><strong>停播</strong>让用户立刻听不到旧回复。</li>
+<li><strong>取消任务</strong>要求后台停止尚未完成的工作，并处理取消失败或结果迟到。</li>
+<li><strong>撤回操作</strong>要看外部系统是否支持。例如照片一旦发送成功，关掉语音流并不会把它收回来。</li>
+</ul>
+<p>这也是为什么“等等”需要同时到达播放器和任务协调器。新版请求已经在屏幕上生效时，后台仍可能忙着完成旧版任务。<a target="_blank" rel="noopener" href="https://developers.openai.com/api/docs/guides/live-delegation">GPT-Live 委托文档</a>把任务状态、操作权限和确认留给应用管理。</p>
+<h3 id="5-4-为什么字幕会改，聊天记录却得稳定？"><a href="#5-4-为什么字幕会改，聊天记录却得稳定？" class="headerlink" title="5.4 为什么字幕会改，聊天记录却得稳定？"></a>5.4 为什么字幕会改，聊天记录却得稳定？</h3><p>两个人可以同时说话，聊天记录通常按先后排列。比如助手正在介绍两张照片，你在中间说了句“嗯”。若每次声音重叠都硬切成独立消息，最终记录会支离破碎。</p>
+<p>GPT-Live 的工程文章提到，会话系统会利用转写片段和时间信息，维护一份可修订的实时视图，以及一份已经确认的正式记录。字幕可以先显示再校正，正式历史则等待内容、时序和说话人足够明确。</p>
+<p>把这个原则延伸到任务系统也很有用。助手已经生成“我把它发给小林了”这段文字，并不意味着用户听到了，更不意味着外部服务确认发送成功。生成记录、播放进度和操作回执应该各自有依据。</p>
+<h2 id="六、把-HTTP-换成-WebSocket，模型就能边听边想吗？"><a href="#六、把-HTTP-换成-WebSocket，模型就能边听边想吗？" class="headerlink" title="六、把 HTTP 换成 WebSocket，模型就能边听边想吗？"></a>六、把 HTTP 换成 WebSocket，模型就能边听边想吗？</h2><p>回到一个很具体的编程问题。应用已经发出了一个请求，内容是“帮我找海边的照片”。半秒后，语音识别又送来了“有灯塔的”。这几个字能补进正在运行的请求吗？</p>
+<p>要回答它，得沿着数据走三步。</p>
+<table>
+<thead>
+<tr>
+<th>层次</th>
+<th>要问的问题</th>
+<th>举例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>传输连接</td>
+<td>能否及时传递新数据？</td>
+<td>WebSocket 可以在长连接上双向发送消息，WebRTC 还提供实时媒体传输机制</td>
+</tr>
+<tr>
+<td>接口</td>
+<td>新消息能改变哪个会话、哪次生成？</td>
+<td>有的接口只接受一次性请求，有的允许追加输入、取消当前回复</td>
+</tr>
+<tr>
+<td>推理</td>
+<td>收到新输入后，之前的计算还能用多少？</td>
+<td>取决于输入表示、缓存、推理状态和调度方式</td>
+</tr>
+</tbody></table>
+<p>在常见的 Chat Completions 调用里，客户端一次提交消息列表，打开 <code>stream=true</code> 后，服务端通过 SSE 逐步返回输出。此时不能靠再发几个字改写已经提交的那份请求。<a target="_blank" rel="noopener" href="https://developers.openai.com/api/docs/guides/streaming-responses">流式输出文档</a></p>
+<p>在前面包一层 WSS，也就是通过 TLS 保护的 WebSocket，应用就可以只给中间服务发增量。但如果中间服务调用的依然是同一个一次性接口，它还是要组装新请求。反过来，支持会话延续的 HTTP 接口也能让客户端只提交新增内容。比如 <a target="_blank" rel="noopener" href="https://developers.openai.com/api/docs/guides/websocket-mode">Responses API 的上下文延续机制</a>在 HTTP 和 WebSocket 下都可以使用。延续上一份回复与修改一份正在生成的回复，仍是两种不同的接口能力。</p>
+<p>WebRTC 的价值在它擅长的地方。网络出现抖动和丢包时，实时媒体系统需要平衡连续播放与等待时间。GPT-Live 采用了 WebRTC，并优化了建连流程。<a target="_blank" rel="noopener" href="https://openai.com/index/continuous-voice-interaction-with-gpt-live/">OpenAI 的工程文章</a>还介绍了如何在服务内部减少缓冲和阻塞。火山引擎的公开接口则展示了用 WebSocket 传递音频与图像的另一种选择。两者的接口边界不同，单凭协议名称排不出体验名次。</p>
+<p>想判断瓶颈在哪儿，可以先追踪那半秒钟。<strong>新的声音还在路上，已经到达应用却没人处理，还是模型正在重新读一遍旧上下文？</strong> 这三种情况要改的地方完全不同。</p>
+<h2 id="七、只有普通模型接口，怎样把计算往前移？"><a href="#七、只有普通模型接口，怎样把计算往前移？" class="headerlink" title="七、只有普通模型接口，怎样把计算往前移？"></a>七、只有普通模型接口，怎样把计算往前移？</h2><p>假设手上只有流式 ASR、一个按请求调用的文本模型和一个 TTS 服务。仍然可以在用户说话时做一些有用的推理。最容易成功的一类任务有个特点，用户后半句话大概率只会缩小前半句话确定的范围。</p>
+<p>“昨天在海边拍的照片”是一个集合。“有灯塔的”是对这个集合的筛选。假设相册已授权访问，而且搜索在本地完成，应用可以先查日期和场景，再检查候选图中有没有灯塔。即使用户把“右边”改成“左边”，前一次检索仍然有价值。</p>
+<p>反过来，如果用户把“昨天”改成“上个月”，就要放弃旧集合。若后半句是“发给小林”，还需要将接收人和照片一起交给用户确认。<strong>准备候选的许可与发送照片的许可应当分开。</strong></p>
+<h3 id="7-1-先判断什么值得提前做"><a href="#7-1-先判断什么值得提前做" class="headerlink" title="7.1 先判断什么值得提前做"></a>7.1 先判断什么值得提前做</h3><table>
+<thead>
+<tr>
+<th>到目前为止听到的话</th>
+<th>可以提前做</th>
+<th>还应等待</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>“打开昨天……”</td>
+<td>准备日期范围、读取已授权相册的索引</td>
+<td>确定要找什么</td>
+</tr>
+<tr>
+<td>“海边拍的那几张”</td>
+<td>做一次可取消的只读检索</td>
+<td>确定目标照片</td>
+</tr>
+<tr>
+<td>“右边那张，有灯塔的”</td>
+<td>结合当时的画面定位候选照片</td>
+<td>若有歧义，等待澄清</td>
+</tr>
+<tr>
+<td>“调亮一点”</td>
+<td>在副本上生成预览</td>
+<td>是否覆盖原图</td>
+</tr>
+<tr>
+<td>“发给小林……等等”</td>
+<td>保留预览，让待发送操作失效</td>
+<td>新的明确授权</td>
+</tr>
+</tbody></table>
+<p>流式 ASR 的中间结果也会改写自己。识别器可能先给出“灯光”，随后将它修订成“灯塔”。因此需要确认上游发来的是增量文字，还是截至当前的完整假设。将两份完整假设直接拼接，会制造一句用户从未说过的话。</p>
+<p>一个规模很小的实现可以只保留当前候选和最新待处理版本。新文本来到时，先比较它是否改变了搜索条件。仅标点变化，保留在途搜索。关键条件改变，标记旧结果失效，尝试取消计算。旧请求即便没有及时停下，返回结果也必须再次核对版本。</p>
+<p>如果想进一步提前生成整段回答，就要采用更严格的复用条件。即使文字相同，用户选择的图片、对话历史或允许使用的工具一旦变化，候选回答也可能失效。可以在最终确认前将生成结果放在临时缓冲中，检查模型实际输入和执行条件，再决定能否接管。拿不准时，丢掉草稿，保留仍适用的检索结果。</p>
+<h3 id="7-2-预热只跑了一半，值得等吗？"><a href="#7-2-预热只跑了一半，值得等吗？" class="headerlink" title="7.2 预热只跑了一半，值得等吗？"></a>7.2 预热只跑了一半，值得等吗？</h3><p>假设相册助手还要参考一份很长的摄影指南。用户刚提到“调亮”，应用便开始预填充指南。过了 600 毫秒，用户的完整要求到了，但这次预热从冷缓存开始要跑 1,600 毫秒。现在应该打断它吗？</p>
+<p>先做一道只算到<strong>首个有效文本输出</strong>的题。为便于比较，假设各方案在同一时刻开始计时，正式请求在第 600 毫秒准备好。冷请求到首个有效输出需要 1,600 毫秒，充分命中公共前缀时需要 180 毫秒。预热请求本身也耗时 1,600 毫秒。以下数字只用于演算。</p>
+<table>
+<thead>
+<tr>
+<th>策略</th>
+<th>从起点算到首个有效输出</th>
+<th>与不预热相比</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>不预热，到时直接发正式请求</td>
+<td>600 + 1,600 &#x3D; 2,200 ms</td>
+<td>基准</td>
+</tr>
+<tr>
+<td>第 600 毫秒取消，旧计算完全无法复用</td>
+<td>600 + 1,600 &#x3D; 2,200 ms</td>
+<td>没有提速，额外消耗了算力</td>
+</tr>
+<tr>
+<td>取消后恰好复用了相当于 400 毫秒的计算</td>
+<td>600 + 1,200 &#x3D; 1,800 ms</td>
+<td>快 400 ms</td>
+</tr>
+<tr>
+<td>等预热完成，再发充分命中的请求</td>
+<td>1,600 + 180 &#x3D; 1,780 ms</td>
+<td>快 420 ms</td>
+</tr>
+</tbody></table>
+<p>有一个简单的判断方法。站在正式请求到达的那一刻，比较两种选择。<strong>继续等预热再发，还是现在直接发，哪个更早拿到结果？</strong> 在最后一行里，继续等需要 1,000 毫秒，热请求再花 180 毫秒。合起来是 1,180 毫秒。若此刻直接请求仍需 1,600 毫秒，等一等反而有利。如果已有可复用的中间状态，直接发只需 900 毫秒，结论立刻反转。</p>
+<p>难点在于应用通常看不到这些精确数字。以 <a target="_blank" rel="noopener" href="https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/">vLLM 的自动前缀缓存</a> 为例，匹配受公共前缀、完整缓存块和可用状态限制。<a target="_blank" rel="noopener" href="https://docs.vllm.ai/en/v0.28.0/design/prefix_caching/">缓存管理设计</a>说明，运行中的请求就可能产生可复用的完整块。取消请求也不能保证所有计算都被保留。另一个请求在同一时间到达，还可能和预热争用算力。</p>
+<p>所以，预热跑了 600 毫秒，不能直接记成节省了 600 毫秒。若要做实验，至少要比较不预热、中途取消、等待完成、并行提交四组。每组保持模型、输入、初始缓存条件和负载可比，记录正式请求的缓存命中量、排队时间、首个有效输出和总计算开销。不同组之间还要避免上一次实验留下的缓存污染下一次结果。</p>
+<p>如果大段内容在会话刚建立时就已确定，更好的起点可能是打开相册的那一刻。对于已经自然命中缓存的前缀，再发一次预热请求反倒多余。</p>
+<h2 id="八、怎样证明体验真的变好了？"><a href="#八、怎样证明体验真的变好了？" class="headerlink" title="八、怎样证明体验真的变好了？"></a>八、怎样证明体验真的变好了？</h2><p>我会用同一套照片，录三段不同的指令，分别回放给改动前后的系统。</p>
+<ol>
+<li><strong>正常说完</strong>。“右边那张有灯塔的，调亮一点。”看正确预览多久出现。</li>
+<li><strong>犹豫后改口</strong>。“右边那张……不，左边的。”看旧结果会不会覆盖新选择。</li>
+<li><strong>明确叫停</strong>。“发给小林……等等，先给我看看。”看扬声器何时停下，待发送动作是否失效，以及迟到的旧任务会不会再次触发发送。</li>
+</ol>
+<p>下表的 P95 表示按耗时从短到长排列后，约 95% 的样本不超过这个值。中位数反映日常体验，P95 能帮我们看到那些偶尔特别慢的请求。</p>
+<p>真正测量时，最好给用户音频、对话决策、模型请求、任务结果和设备播放都标上时间。同端事件可以用同一单调时钟记录，跨端事件要先处理时钟偏差。尤其要保留用户真实发声结束的时间。如果从判停事件开始计时，判停本身花掉的时间就凭空消失了。</p>
+<table>
+<thead>
+<tr>
+<th>要观察的体验</th>
+<th>建议测量方式</th>
+<th>容易漏掉的代价</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>接话是否自然</td>
+<td>最后一个音节到设备首个回应，按场景看中位数和 P95</td>
+<td>提前抢话，或用无意义的填充语缩短数字</td>
+</tr>
+<tr>
+<td>打断是否有效</td>
+<td>明确打断语开始到旧声音停止，同时检查后台状态</td>
+<td>播放已停，旧操作仍在执行</td>
+</tr>
+<tr>
+<td>帮助是否及时</td>
+<td>到正确照片或预览首次可见的时间</td>
+<td>提前显示了错误对象</td>
+</tr>
+<tr>
+<td>额外计算是否值得</td>
+<td>每次成功任务的推理开销、候选采用率、并发下的 P95</td>
+<td>单人更快，多人同时用时更慢</td>
+</tr>
+</tbody></table>
+<p>把回应时间画成分布，还可能发现负数。用户话没说完，助手就出声了。一句轻声附和和一次粗暴抢答，在时间轴上都可能是负数，往往要结合录音和对话情境才能判断哪种更自然。评测数据需要来自知情同意的参与者，或使用专门制作的模拟素材。</p>
+<h2 id="回到那张灯塔照片"><a href="#回到那张灯塔照片" class="headerlink" title="回到那张灯塔照片"></a>回到那张灯塔照片</h2><p>回到最开始的旅行照片。理想的助手在你说到“昨天”时开始找，在你说“右边”时记住那一刻的布局，在你说“调亮”时做好预览。等你说出“等等”，它保留所有有用的准备，把发送的决定交还给你。</p>
+<p>这正是三个案例放在一起最有意思的地方。SeedRealtime 让一句话拥有声音和画面的时间坐标。Skydive 让下一次观察可以发生在上一次动作还没结束的时候。GPT-Live 把漫长的后台任务放到对话旁边，让人随时有机会改变主意。</p>
+<p><strong>可以撤销的准备，尽早做。需要用户做主的决定，留出让人把话说完的时间。</strong></p>
+<hr>
+<h2 id="参考资料与延伸阅读"><a href="#参考资料与延伸阅读" class="headerlink" title="参考资料与延伸阅读"></a>参考资料与延伸阅读</h2><h3 id="语音建模与交互节奏"><a href="#语音建模与交互节奏" class="headerlink" title="语音建模与交互节奏"></a>语音建模与交互节奏</h3><ol>
+<li><a target="_blank" rel="noopener" href="https://developers.openai.com/api/docs/guides/realtime-vad">OpenAI · Voice activity detection</a>　静音判停与语义判停的区别。</li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/html/2410.00037v2">Kyutai · Moshi: a speech-text foundation model for real-time dialogue</a>　重点读第 3.3 和 3.4 节，了解神经音频编解码器、多流建模与对齐文本。</li>
+<li><a target="_blank" rel="noopener" href="https://seed.bytedance.com/zh/blog/introducing-seed-full-duplex-speech-llm-attentive-listening-robust-interference-suppression-enabling-more-natural-interaction">字节跳动 Seed · Seeduplex 全双工语音技术介绍</a>　声学与语义联合建模、动态判停、打断及对照评测。</li>
+<li><a target="_blank" rel="noopener" href="https://seed.bytedance.com/zh/SeedRealtime">字节跳动 Seed · SeedRealtime 音视频全双工大模型</a>　音视频联合理解、时序信息和主动交互。</li>
+<li><a target="_blank" rel="noopener" href="https://docs.volcengine.com/docs/doubao-voice/seedrealtime?lang=zh">火山引擎 · 端到端实时音视频通话（Seed-Realtime）</a>　公开接口的音视频发送节奏、回复事件和播放器状态。</li>
+</ol>
+<h3 id="持续感知与后台协作"><a href="#持续感知与后台协作" class="headerlink" title="持续感知与后台协作"></a>持续感知与后台协作</h3><ol>
+<li><a target="_blank" rel="noopener" href="https://openai.com/index/meet-skydive/">OpenAI · Meet Skydive</a>　桌面视频、音频 token 和点击速度的对照实验。</li>
+<li><a target="_blank" rel="noopener" href="https://openai.com/index/introducing-gpt-live/">OpenAI · Introducing GPT-Live</a>　从按轮次处理语音到全双工对话。</li>
+<li><a target="_blank" rel="noopener" href="https://openai.com/index/continuous-voice-interaction-with-gpt-live/">OpenAI · How we built a realtime system for responsive voice AI in six months</a>　有状态推理、动态上下文压缩、异步委托、媒体传输和生产验证。</li>
+<li><a target="_blank" rel="noopener" href="https://developers.openai.com/api/docs/guides/live-delegation">OpenAI · Delegation and tools in GPT-Live</a>　应用如何接管后台工作、处理增量转写和过期结果。</li>
+</ol>
+<h3 id="协议与推理服务"><a href="#协议与推理服务" class="headerlink" title="协议与推理服务"></a>协议与推理服务</h3><ol>
+<li><a target="_blank" rel="noopener" href="https://developers.openai.com/api/docs/guides/streaming-responses">OpenAI · Streaming API responses</a>　HTTP 与 SSE 的流式输出语义。</li>
+<li><a target="_blank" rel="noopener" href="https://developers.openai.com/api/docs/guides/websocket-mode">OpenAI · WebSocket mode</a>　增量输入、响应链和会话延续。</li>
+<li><a target="_blank" rel="noopener" href="https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/">vLLM · Automatic Prefix Caching</a>　公共前缀可复用的条件及局限。</li>
+<li><a target="_blank" rel="noopener" href="https://docs.vllm.ai/en/v0.28.0/design/prefix_caching/">vLLM · Prefix Caching 设计文档</a>　缓存块分配、共享、释放与淘汰，链接固定到 0.28.0 版。</li>
+</ol>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/AI/" class="category-chain-item">AI</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/AI/" class="print-no-link">#AI</a>
+      
+        <a href="/tags/%E5%A4%9A%E6%A8%A1%E6%80%81/" class="print-no-link">#多模态</a>
+      
+        <a href="/tags/%E5%AE%9E%E6%97%B6%E4%BA%A4%E4%BA%92/" class="print-no-link">#实时交互</a>
+      
+        <a href="/tags/%E6%9E%B6%E6%9E%84/" class="print-no-link">#架构</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>你还没说完，AI 就已经开始思考了——实时多模态交互的架构演进</div>
+      <div>http://example.com/2026/12/21/你还没说完，AI就已经开始思考了/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>gxc</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年12月21日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2025/06/07/Vue2-%E8%B7%AF%E7%94%B1/" title="Vue2-路由">
+                        <span class="hidden-mobile">Vue2-路由</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  <script>
+  Fluid.utils.createScript('https://lib.baomitu.com/mermaid/8.14.0/mermaid.min.js', function() {
+    mermaid.initialize({"theme":"default"});
+
+    Fluid.utils.listenDOMLoaded(function() {
+      Fluid.events.registerRefreshCallback(function() {
+        if ('mermaid' in window) {
+          mermaid.init();
+        }
+      });
+    });
+  });
+</script>
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init(Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc));
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/4.3.1/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>
